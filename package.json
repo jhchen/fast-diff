@@ -26,5 +26,6 @@
   "license": "Apache-2.0",
   "keywords": [
     "diff"
-  ]
+  ],
+  "sideEffects": false
 }
