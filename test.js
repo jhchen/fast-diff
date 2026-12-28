@@ -309,6 +309,9 @@ for (var i = 0; i < ITERATIONS; ++i) {
 
 console.log("Running semantic cleanup tests...");
 const semanticCleanupTestCases = [
+  // Shifting by a shared high surrogate must not split an emoji.
+  ["😀🙂", "😀😁🙂"],
+  ["😀😁🙂", "😀🙂"],
   // lossless shifting
   ["The came", "The cat came"],
   ["The cat came", "The came"],

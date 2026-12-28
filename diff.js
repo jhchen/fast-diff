@@ -757,6 +757,10 @@ function diff_cleanupSemanticLossless(diffs) {
         equality1 += edit.charAt(0);
         edit = edit.substring(1) + equality2.charAt(0);
         equality2 = equality2.substring(1);
+        // Only score shifts that leave the surrogate pair intact.
+        if (starts_with_pair_end(equality2)) {
+          continue;
+        }
         var score =
           diff_cleanupSemanticScore_(equality1, edit) +
           diff_cleanupSemanticScore_(edit, equality2);
